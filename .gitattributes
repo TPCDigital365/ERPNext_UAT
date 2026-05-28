@@ -1,0 +1,3 @@
+# Ensure shell scripts use LF on all platforms
+resources/core/* text eol=lf
+resources/core/nginx/* text eol=lf

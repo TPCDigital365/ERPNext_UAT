@@ -3,6 +3,8 @@ services:
     image: custom-erpnext:latest
     networks:
       - frappe_network
+    command:
+      - start.sh
     deploy:
       restart_policy:
         condition: on-failure
@@ -76,6 +78,8 @@ services:
         done;
         echo "sites/common_site_config.json found";
         bench new-site --mariadb-user-host-login-scope='%' --admin-password=admin --db-root-username=root --db-root-password=admin --install-app erpnext --set-default frontend;
+        bench --site frontend install-app helpdesk;
+        bench --site frontend install-app erpnext_custom;
 
   db:
     image: mariadb:11.8
@@ -106,6 +110,7 @@ services:
       - frappe_network
     depends_on:
       - websocket
+      - backend
     deploy:
       restart_policy:
         condition: on-failure

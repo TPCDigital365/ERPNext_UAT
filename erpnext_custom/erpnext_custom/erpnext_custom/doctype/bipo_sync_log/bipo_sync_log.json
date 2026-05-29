@@ -1,0 +1,16 @@
+{
+  "name": "BIPO Sync Log",
+  "doctype": "DocType",
+  "module": "Erpnext Custom",
+  "document_type": "Document",
+  "fields": [
+    {"label": "Sync Date", "fieldname": "sync_date", "fieldtype": "Datetime", "in_list_view": 1},
+    {"label": "Status", "fieldname": "status", "fieldtype": "Select", "options": "Success\nError", "in_list_view": 1},
+    {"label": "Employees Synced", "fieldname": "employees_synced", "fieldtype": "Int"},
+    {"label": "Total Employees", "fieldname": "total_employees", "fieldtype": "Int"},
+    {"label": "Error Message", "fieldname": "error_message", "fieldtype": "Small Text"}
+  ],
+  "permissions": [
+    {"role": "System Manager", "read": 1, "create": 1}
+  ]
+}

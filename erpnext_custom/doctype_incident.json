@@ -1,0 +1,132 @@
+{
+  "name": "Incident",
+  "doctype": "DocType",
+  "module": "erpnext_custom",
+  "document_type": "Standard",
+  "idx": 0,
+  "fields": [
+    {
+      "label": "Title",
+      "fieldname": "title",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "unique": 0
+    },
+    {
+      "label": "Description",
+      "fieldname": "description",
+      "fieldtype": "Text Editor",
+      "reqd": 1
+    },
+    {
+      "label": "Status",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "options": "New\nAssigned\nIn Progress\nResolved\nClosed\nCancelled",
+      "default": "New",
+      "reqd": 1
+    },
+    {
+      "label": "Category",
+      "fieldname": "category",
+      "fieldtype": "Select",
+      "options": "Infrastructure\nApplication\nNetwork\nDatabase\nHardware\nSoftware\nOther",
+      "reqd": 0
+    },
+    {
+      "label": "Priority",
+      "fieldname": "priority",
+      "fieldtype": "Select",
+      "options": "Critical\nHigh\nMedium\nLow",
+      "default": "Medium",
+      "reqd": 1
+    },
+    {
+      "label": "Impact",
+      "fieldname": "impact",
+      "fieldtype": "Select",
+      "options": "Critical\nHigh\nMedium\nLow",
+      "default": "Medium",
+      "reqd": 0
+    },
+    {
+      "label": "AI Confidence",
+      "fieldname": "ai_confidence",
+      "fieldtype": "Percent",
+      "default": 0,
+      "read_only": 1
+    },
+    {
+      "label": "AI Suggestions",
+      "fieldname": "ai_suggestions",
+      "fieldtype": "Text",
+      "read_only": 1
+    },
+    {
+      "label": "Recommended Solution",
+      "fieldname": "recommended_solution",
+      "fieldtype": "Text Editor",
+      "read_only": 1
+    },
+    {
+      "label": "Resolution",
+      "fieldname": "resolution",
+      "fieldtype": "Text Editor",
+      "reqd": 0
+    },
+    {
+      "label": "Reported By Email",
+      "fieldname": "reported_by_email",
+      "fieldtype": "Data",
+      "reqd": 0
+    },
+    {
+      "label": "Assigned To",
+      "fieldname": "assigned_to",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 0
+    },
+    {
+      "label": "Created Date",
+      "fieldname": "creation",
+      "fieldtype": "DateTime",
+      "read_only": 1
+    },
+    {
+      "label": "Modified Date",
+      "fieldname": "modified",
+      "fieldtype": "DateTime",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "create": 1,
+      "read": 1,
+      "write": 1,
+      "submit": 1,
+      "cancel": 1,
+      "delete": 1
+    },
+    {
+      "role": "IT Manager",
+      "create": 1,
+      "read": 1,
+      "write": 1,
+      "submit": 1,
+      "cancel": 1,
+      "delete": 0
+    },
+    {
+      "role": "User",
+      "create": 1,
+      "read": 1,
+      "write": 0,
+      "submit": 0,
+      "cancel": 0,
+      "delete": 0
+    }
+  ]
+}

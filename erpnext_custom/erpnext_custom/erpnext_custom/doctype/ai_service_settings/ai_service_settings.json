@@ -1,0 +1,24 @@
+{
+  "name": "AI Service Settings",
+  "doctype": "DocType",
+  "module": "Erpnext Custom",
+  "document_type": "Document",
+  "issingle": 1,
+  "fields": [
+    {"label": "AI Provider", "fieldname": "ai_provider", "fieldtype": "Select", "options": "openai\nclaude\nlocal_ollama", "default": "openai", "reqd": 1},
+    {"fieldtype": "Section Break", "label": "OpenAI"},
+    {"label": "OpenAI API Key", "fieldname": "openai_api_key", "fieldtype": "Password"},
+    {"label": "OpenAI Model", "fieldname": "openai_model", "fieldtype": "Data", "default": "gpt-4"},
+    {"label": "OpenAI Base URL", "fieldname": "openai_base_url", "fieldtype": "Data", "default": "https://api.openai.com/v1"},
+    {"fieldtype": "Section Break", "label": "Claude"},
+    {"label": "Claude API Key", "fieldname": "claude_api_key", "fieldtype": "Password"},
+    {"fieldtype": "Section Break", "label": "Ollama"},
+    {"label": "Ollama Base URL", "fieldname": "ollama_base_url", "fieldtype": "Data", "default": "http://localhost:11434"},
+    {"fieldtype": "Section Break", "label": "Options"},
+    {"label": "Enable Classification", "fieldname": "enable_classification", "fieldtype": "Check", "default": 1},
+    {"label": "Enable Recommendations", "fieldname": "enable_recommendations", "fieldtype": "Check", "default": 1}
+  ],
+  "permissions": [
+    {"role": "System Manager", "read": 1, "write": 1}
+  ]
+}

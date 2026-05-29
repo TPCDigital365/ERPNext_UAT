@@ -1,0 +1,19 @@
+{
+  "name": "Service Request",
+  "doctype": "DocType",
+  "module": "Erpnext Custom",
+  "document_type": "Document",
+  "fields": [
+    {"label": "Title", "fieldname": "title", "fieldtype": "Data", "reqd": 1, "in_list_view": 1},
+    {"label": "Description", "fieldname": "description", "fieldtype": "Text Editor", "reqd": 1},
+    {"label": "Service Category", "fieldname": "service_category", "fieldtype": "Data"},
+    {"label": "Priority", "fieldname": "priority", "fieldtype": "Select", "options": "Critical\nHigh\nMedium\nLow", "default": "Medium", "in_list_view": 1},
+    {"label": "Status", "fieldname": "status", "fieldtype": "Select", "options": "New\nAssigned\nIn Progress\nResolved\nClosed", "default": "New", "reqd": 1, "in_list_view": 1},
+    {"label": "Requester Email", "fieldname": "requester_email", "fieldtype": "Data"},
+    {"label": "Assigned To", "fieldname": "assigned_to", "fieldtype": "Link", "options": "User"}
+  ],
+  "permissions": [
+    {"role": "System Manager", "create": 1, "read": 1, "write": 1, "submit": 1, "cancel": 1, "delete": 1},
+    {"role": "All", "create": 1, "read": 1}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Incident",
+  "doctype": "DocType",
+  "module": "Erpnext Custom",
+  "document_type": "Document",
+  "is_submittable": 1,
+  "fields": [
+    {"label": "Title", "fieldname": "title", "fieldtype": "Data", "reqd": 1, "in_list_view": 1},
+    {"label": "Description", "fieldname": "description", "fieldtype": "Text Editor", "reqd": 1},
+    {"label": "Status", "fieldname": "status", "fieldtype": "Select", "options": "New\nAssigned\nIn Progress\nResolved\nClosed\nCancelled", "default": "New", "reqd": 1, "in_list_view": 1},
+    {"label": "Category", "fieldname": "category", "fieldtype": "Select", "options": "Infrastructure\nApplication\nNetwork\nDatabase\nHardware\nSoftware\nOther", "in_list_view": 1},
+    {"label": "Priority", "fieldname": "priority", "fieldtype": "Select", "options": "Critical\nHigh\nMedium\nLow", "default": "Medium", "reqd": 1, "in_list_view": 1},
+    {"label": "Impact", "fieldname": "impact", "fieldtype": "Select", "options": "Critical\nHigh\nMedium\nLow", "default": "Medium"},
+    {"label": "Reported By Email", "fieldname": "reported_by_email", "fieldtype": "Data"},
+    {"label": "Assigned To", "fieldname": "assigned_to", "fieldtype": "Link", "options": "User"},
+    {"fieldtype": "Section Break", "label": "AI Analysis"},
+    {"label": "AI Confidence (%)", "fieldname": "ai_confidence", "fieldtype": "Percent", "default": 0, "read_only": 1},
+    {"label": "AI Suggestions", "fieldname": "ai_suggestions", "fieldtype": "Text", "read_only": 1},
+    {"label": "Recommended Solution", "fieldname": "recommended_solution", "fieldtype": "Text Editor", "read_only": 1},
+    {"fieldtype": "Section Break", "label": "Resolution"},
+    {"label": "Resolution", "fieldname": "resolution", "fieldtype": "Text Editor"}
+  ],
+  "permissions": [
+    {"role": "System Manager", "create": 1, "read": 1, "write": 1, "submit": 1, "cancel": 1, "delete": 1},
+    {"role": "IT Manager", "create": 1, "read": 1, "write": 1, "submit": 1, "cancel": 1},
+    {"role": "All", "create": 1, "read": 1}
+  ]
+}

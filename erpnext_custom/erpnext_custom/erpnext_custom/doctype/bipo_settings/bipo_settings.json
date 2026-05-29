@@ -1,0 +1,18 @@
+{
+  "name": "BIPO Settings",
+  "doctype": "DocType",
+  "module": "Erpnext Custom",
+  "document_type": "Document",
+  "issingle": 1,
+  "fields": [
+    {"label": "BIPO Base URL", "fieldname": "bipo_base_url", "fieldtype": "Data", "default": "https://ap9.bipocloud.com"},
+    {"label": "BIPO Client ID", "fieldname": "bipo_client_id", "fieldtype": "Data", "reqd": 1},
+    {"label": "BIPO Client Secret", "fieldname": "bipo_client_secret", "fieldtype": "Password", "reqd": 1},
+    {"label": "BIPO Tenant ID", "fieldname": "bipo_tenant_id", "fieldtype": "Data", "reqd": 1},
+    {"label": "Enable Auto Sync", "fieldname": "enable_auto_sync", "fieldtype": "Check", "default": 1},
+    {"label": "Sync Frequency (hours)", "fieldname": "sync_frequency", "fieldtype": "Int", "default": 24}
+  ],
+  "permissions": [
+    {"role": "System Manager", "read": 1, "write": 1}
+  ]
+}

@@ -1,2 +1,2 @@
 requests
-openai>=1.0.0
+openai>=2.53.0
